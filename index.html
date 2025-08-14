@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Accessible Interactive Photo Gallery</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #fafafa;
+        text-align: center;
+        margin: 0;
+        padding: 0;
+    }
+    h1 {
+        background: #333;
+        color: #fff;
+        margin: 0;
+        padding: 15px;
+    }
+    #image {
+        width: 700px;
+        height: 400px;
+        margin: 20px auto;
+        border: 3px solid #333;
+        background-color: #ddd;
+        background-size: cover;
+        background-position: center;
+        color: #333;
+        font-size: 1.2em;
+        font-weight: bold;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 10px;
+    }
+    figure {
+        display: inline-block;
+        margin: 10px;
+        border: 2px solid #333;
+        padding: 5px;
+    }
+    figure img {
+        width: 180px;
+        height: 120px;
+        cursor: pointer;
+        transition: transform 0.2s ease;
+    }
+    figure img:hover,
+    figure img:focus {
+        transform: scale(1.05);
+        border-color: #007BFF;
+        outline: none;
+    }
+    figcaption {
+        font-size: 0.9em;
+        margin-top: 5px;
+    }
+</style>
+</head>
+<body onload="addTabFocus()">
+
+<h1>Accessible Interactive Photo Gallery</h1>
+
+<div id="image">Hover over or focus on an image below to display it here.</div>
+
+<!-- Thumbnails -->
+<figure>
+    <img src="/regular-guy-full-body-11373526.webp"
+         alt="Man number 1"
+         onmouseover="upDate(this)"
+         onmouseleave="undo()"
+         onfocus="upDate(this)"
+         onblur="undo()">
+    <figcaption>Red Landscape</figcaption>
+</figure>
+
+<figure>
+    <img src="https://via.placeholder.com/700x400/7fbfff/333333?text=Image+2"
+         alt="Soothing Blue Waters"
+         onmouseover="upDate(this)"
+         onmouseleave="undo()"
+         onfocus="upDate(this)"
+         onblur="undo()">
+    <figcaption>Blue Waters</figcaption>
+</figure>
+
+<figure>
+    <img src="https://via.placeholder.com/700x400/7fff7f/333333?text=Image+3"
+         alt="Lush Green Forest"
+         onmouseover="upDate(this)"
+         onmouseleave="undo()"
+         onfocus="upDate(this)"
+         onblur="undo()">
+    <figcaption>Green Forest</figcaption>
+</figure>
+
+<figure>
+    <img src="https://via.placeholder.com/700x400/ffff7f/333333?text=Image+4"
+         alt="Sunny Yellow Field"
+         onmouseover="upDate(this)"
+         onmouseleave="undo()"
+         onfocus="upDate(this)"
+         onblur="undo()">
+    <figcaption>Yellow Field</figcaption>
+</figure>
+
+<figure>
+    <img src="https://via.placeholder.com/700x400/ff7fff/333333?text=Image+5"
+         alt="Purple Mountain View"
+         onmouseover="upDate(this)"
+         onmouseleave="undo()"
+         onfocus="upDate(this)"
+         onblur="undo()">
+    <figcaption>Purple Mountain</figcaption>
+</figure>
+
+<figure>
+    <img src="https://via.placeholder.com/700x400/7fffff/333333?text=Image+6"
+         alt="Turquoise Beach"
+         onmouseover="upDate(this)"
+         onmouseleave="undo()"
+         onfocus="upDate(this)"
+         onblur="undo()">
+    <figcaption>Turquoise Beach</figcaption>
+</figure>
+
+<script>
+function upDate(previewPic) {
+    console.log("Event triggered: upDate");
+    console.log("Alt text:", previewPic.alt);
+    console.log("Source:", previewPic.src);
+
+    document.getElementById('image').style.backgroundImage = "url('" + previewPic.src + "')";
+    document.getElementById('image').textContent = previewPic.alt;
+}
+
+function undo() {
+    console.log("Event triggered: undo");
+    document.getElementById('image').style.backgroundImage = "url('')";
+    document.getElementById('image').textContent = "Hover over or focus on an image below to display it here.";
+}
+
+function addTabFocus() {
+    console.log("Event triggered: addTabFocus");
+    let figures = document.querySelectorAll("figure img");
+    for (let i = 0; i < figures.length; i++) {
+        figures[i].setAttribute("tabindex", "0");
+    }
+}
+</script>
+
+</body>
+</html>
